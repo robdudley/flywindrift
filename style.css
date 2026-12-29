@@ -1,0 +1,63 @@
+/* The page is one day long: each scene's sky colour is the ground it stands on. */
+:root {
+  --morning: #a3c3d1; --noon: #86b3cd; --late: #ada3bb; --dusk: #6d5d8c; --night: #2b4674; --deep: #16243f;
+  --ink: #16273a; --cream: #fff3df; --red: #c8412f;
+  --serif: ui-serif, "New York", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { font: 400 1.125rem/1.6 var(--serif); color: var(--ink); background: var(--deep); overflow-x: hidden; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; border-radius: 2px; }
+h1, h2, h3 { font-weight: 600; line-height: 1.05; text-wrap: balance; }
+
+/* Opening */
+.open { position: relative; min-height: 100vh; min-height: 100svh; background: var(--morning); display: grid; }
+.open picture, .open img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.open img { object-fit: cover; object-position: 50% 100%; }
+.open .words { position: relative; text-align: center; padding: clamp(3rem, 11vh, 7rem) 1.5rem 0; }
+.open h1 { font-size: clamp(4rem, 13vw, 10.5rem); letter-spacing: -.03em; line-height: .95; }
+.open p { font-size: clamp(1.2rem, 2.2vw, 1.6rem); line-height: 1.35; max-width: 26ch; margin: 1.1rem auto 0; text-wrap: balance; }
+
+/* A place and a time of day, announced as the game does it */
+.scene { background: var(--sky); color: var(--text, var(--ink)); }
+.scene .words { max-width: 40rem; margin: 0 auto; padding: clamp(4.5rem, 12vw, 8.5rem) 1.5rem 0; text-align: center; position: relative; z-index: 1; }
+.scene h2 { font-size: clamp(2.6rem, 6.5vw, 4.75rem); letter-spacing: -.02em; }
+.scene .when { font-style: italic; font-size: 1.25rem; margin-top: .35rem; }
+.scene .say { margin-top: 1.4rem; font-size: 1.25rem; line-height: 1.55; text-wrap: pretty; }
+.scene img { width: 100%; height: auto; margin-top: -2vw;
+  -webkit-mask-image: linear-gradient(transparent, #000 24%); mask-image: linear-gradient(transparent, #000 24%); }
+.noon { --sky: var(--noon); } .late { --sky: var(--late); }
+.dusk { --sky: var(--dusk); --text: var(--cream); } .night { --sky: var(--night); --text: var(--cream); }
+
+/* The hangar */
+.hangar { background: var(--cream); padding: clamp(4rem, 9vw, 7rem) clamp(1.25rem, 5vw, 5rem); }
+.hangar h2 { font-size: clamp(2.2rem, 5vw, 3.5rem); letter-spacing: -.02em; max-width: 78rem; margin: 0 auto; }
+.hangar ul { list-style: none; padding: 0; max-width: 78rem; margin: 2.5rem auto 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(2rem, 4vw, 3.5rem) clamp(1.25rem, 3vw, 2.5rem); }
+.hangar img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.hangar h3 { font-size: 1.6rem; margin-top: 1.1rem; }
+.hangar li p { max-width: 34ch; margin-top: .4rem; }
+
+/* Landing */
+.landing { background: var(--deep); color: var(--cream); text-align: center; padding: clamp(4rem, 10vw, 7rem) 1.5rem 3rem; }
+.landing img { width: 96px; margin: 0 auto 1.75rem; }
+.landing h2 { font-size: clamp(2.2rem, 5vw, 3.5rem); letter-spacing: -.02em; }
+.landing p { max-width: 34rem; margin: 1.1rem auto 0; text-wrap: pretty; }
+footer { background: var(--deep); color: var(--cream); padding: 2rem 1.5rem 3rem; font-size: 1rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 2rem; }
+
+/* Support and privacy */
+.paper { background: var(--cream); }
+.paper main { max-width: 42rem; margin: 0 auto; padding: clamp(2rem, 6vw, 4rem) 1.5rem 5rem; }
+.paper .home { display: inline-flex; align-items: center; gap: .75rem; font-size: 1.25rem; font-weight: 600; text-decoration: none; }
+.paper .home img { width: 44px; }
+.paper h1 { font-size: clamp(2.5rem, 7vw, 4rem); letter-spacing: -.02em; margin: 3rem 0 1.25rem; }
+.paper h2 { font-size: 1.6rem; line-height: 1.2; margin: 3rem 0 .75rem; }
+.paper h3 { font-size: 1.15rem; line-height: 1.35; margin: 1.75rem 0 .3rem; }
+.paper p + p { margin-top: .9rem; }
+.paper table { width: 100%; border-collapse: collapse; margin-top: .5rem; }
+.paper th, .paper td { text-align: left; vertical-align: top; padding: .55rem 1rem .55rem 0; border-bottom: 1px solid #16273a2e; }
+.paper th { font-weight: 600; width: 42%; }
+
+@media (max-width: 40rem) { .hangar ul { grid-template-columns: 1fr; } .scene img { margin-top: -6vw; } }
