@@ -20,6 +20,9 @@ h1, h2, h3 { font-weight: 600; line-height: 1.05; text-wrap: balance; }
 .open .words { position: relative; text-align: center; padding: clamp(3rem, 11vh, 7rem) 1.5rem 0; }
 .open h1 { font-size: clamp(4rem, 13vw, 10.5rem); letter-spacing: -.03em; line-height: .95; }
 .open p { font-size: clamp(1.2rem, 2.2vw, 1.6rem); line-height: 1.35; max-width: 26ch; margin: 1.1rem auto 0; text-wrap: balance; }
+.get { display: inline-block; margin-top: 1.6rem; padding: .7rem 1.6rem; border-radius: 2rem; background: var(--ink); color: var(--cream); font-size: 1.15rem; font-weight: 600; text-decoration: none; }
+.get:hover { text-decoration: underline; }
+.landing .get { background: var(--cream); color: var(--ink); }
 
 /* A place and a time of day, announced as the game does it */
 .scene { background: var(--sky); color: var(--text, var(--ink)); }
